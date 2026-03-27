@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: crazy-hoover-67762a88e5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-ec2e30-coll-0de6c77c53234ccb8d0c1bee16e8339d/ # e.g. /infallible-naveen-... crazy-hoover-67762a88e5/
+  scaleTargetRef:
+    name: crazy-hoover-67762a88e5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: crazy-hoover-67762a88e5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
